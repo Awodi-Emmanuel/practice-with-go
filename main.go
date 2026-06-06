@@ -16,10 +16,8 @@ type User struct {
 	Name string `json:"name"`
 }
 
-const (
-	AppUser   = "root"
-	AppPass   = "password"
-)
+AppUser := os.Getenv("APP_USER")
+AppPass := os.Getenv("APP_PASS")
 
 var db *sql.DB
 
