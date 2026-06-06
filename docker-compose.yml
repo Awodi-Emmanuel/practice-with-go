@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    container_name: go-app
+    command: sleep 3600
+    environment:
+      MYSQL_DSN: root:root@tcp(mysql:3306)/demo
+    ports:
+      [8080:8080]
+  depends_on:
+      check-db-started:
+      condition: service_completed_successfully
+  
+  mysql:
+    image: mysql:8.0
+    container_name: go-db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+  environemt: 
+    MYSQL_ROOT_PASSWORD: root
+    MYSQL_DATABASE: demo
+
+
+volumes:
+  mysql_data:
